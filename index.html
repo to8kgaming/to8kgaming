@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TO8K GAMING | Official Community Hub</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Orbitron & Rajdhani for Esports Typography + Inter for UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Crisp Brand & Gaming Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        gaming: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 6s linear infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': {
+                                opacity: 0.6,
+                                transform: 'scale(1)'
+                            },
+                            '50%': {
+                                opacity: 1,
+                                transform: 'scale(1.03)'
+                            },
+                        },
+                        float: {
+                            '0%, 100%': {
+                                transform: 'translateY(0px)'
+                            },
+                            '50%': {
+                                transform: 'translateY(-8px)'
+                            },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Esports Aesthetics & Smooth Animations */
+        body {
+            background-color: #07070e;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.22) 0%, transparent 55%),
+                radial-gradient(circle at 85% 90%, rgba(6, 182, 212, 0.16) 0%, transparent 50%),
+                radial-gradient(circle at 15% 85%, rgba(236, 72, 153, 0.14) 0%, transparent 50%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Subtle Cyber Grid Overlay */
+        .cyber-grid {
+            background-size: 32px 32px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+        }
+
+        /* Glassmorphic Main Card matching Reference */
+        .gaming-card {
+            background: linear-gradient(165deg, rgba(23, 21, 38, 0.88) 0%, rgba(14, 13, 25, 0.94) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow:
+                0 25px 50px -12px rgba(0, 0, 0, 0.75),
+                0 0 35px rgba(139, 92, 246, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Animated Neon Ring around DP */
+        .avatar-ring {
+            background: conic-gradient(from 0deg, #00f2fe, #4facfe, #a855f7, #ec4899, #00f2fe);
+        }
+
+        /* Button Shine Sweep Effect */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.25),
+                    transparent);
+            transform: skewX(-20deg);
+            transition: left 0.6s ease;
+        }
+
+        .btn-shine:hover::after {
+            left: 150%;
+        }
+
+        .btn-shine:active {
+            transform: scale(0.97);
+        }
+
+        /* Social Button Gradients */
+        .btn-telegram {
+            background: linear-gradient(135deg, #2AABEE 0%, #1D82C4 100%);
+            box-shadow: 0 8px 24px -4px rgba(42, 171, 238, 0.42);
+        }
+
+        .btn-telegram:hover {
+            box-shadow: 0 10px 28px -2px rgba(42, 171, 238, 0.65);
+            transform: translateY(-2px);
+        }
+
+        .btn-youtube {
+            background: linear-gradient(135deg, #FF0033 0%, #B8001F 100%);
+            box-shadow: 0 8px 24px -4px rgba(255, 0, 51, 0.38);
+        }
+
+        .btn-youtube:hover {
+            box-shadow: 0 10px 28px -2px rgba(255, 0, 51, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-instagram {
+            background: linear-gradient(135deg, #F58529 0%, #DD2A7B 50%, #8134AF 100%);
+            box-shadow: 0 8px 24px -4px rgba(221, 42, 123, 0.38);
+        }
+
+        .btn-instagram:hover {
+            box-shadow: 0 10px 28px -2px rgba(221, 42, 123, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-discord {
+            background: linear-gradient(135deg, #5865F2 0%, #404EED 100%);
+            box-shadow: 0 8px 24px -4px rgba(88, 101, 242, 0.4);
+        }
+
+        .btn-discord:hover {
+            box-shadow: 0 10px 28px -2px rgba(88, 101, 242, 0.62);
+            transform: translateY(-2px);
+        }
+
+        /* Entry Stagger Animation */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(16px);
+            animation: fadeUpAnim 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeUpAnim {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="text-white antialiased flex flex-col items-center justify-center p-4 sm:p-6 relative selection:bg-cyan-500 selection:text-black">
+
+    <!-- Cyber Grid & Floating Ambient Orbs -->
+    <div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
+    <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+    <!-- Main Centered Card Container -->
+    <main class="w-full max-w-[430px] relative z-10 my-auto">
+        <div class="gaming-card rounded-[28px] px-6 py-8 sm:px-8 sm:py-9 text-center relative overflow-hidden">
+
+            <!-- Subtle Top Corner Cyber Accents -->
+            <div class="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-cyan-400/30 rounded-tl-[28px] pointer-events-none"></div>
+            <div class="absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 border-purple-500/30 rounded-tr-[28px] pointer-events-none"></div>
+
+            <!-- Profile Picture (DP) with Animated Neon Ring & Verified Badge -->
+            <div class="fade-up relative inline-block mb-5" style="animation-delay: 0.05s;">
+                <!-- Outer Ambient Glow -->
+                <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-cyan-500 via-purple-500 to-pink-500 opacity-35 blur-md animate-pulse-glow"></div>
+
+                <!-- Spinning Gradient Border -->
+                <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full p-[3.5px] avatar-ring shadow-xl">
+                    <div class="w-full h-full rounded-full bg-[#0d0c18] p-[3px] overflow-hidden">
+                        <img id="profileImage" src="https://i.ibb.co/fGyYzg1C/47a0c00f-d854-4596-9f48-b570f55f10c9.png" alt="TO8K GAMING Logo" onerror="this.onerror=null; this.src='https://placehold.co/250x250/131126/00f2fe?text=TO8K';" class="w-full h-full object-cover rounded-full">
+                    </div>
+                </div>
+
+                <!-- Blue Verified Checkmark Badge (Bottom Right) -->
+                <div title="Verified Gaming Creator" class="absolute bottom-1 right-1 w-8 h-8 rounded-full bg-[#1d9bf0] border-[3px] border-[#131124] flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-check text-white text-xs font-bold"></i>
+                </div>
+            </div>
+
+            <!-- Status Pill ("Channel is live") -->
+            <div class="fade-up flex justify-center mb-3.5" style="animation-delay: 0.12s;">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                    </span>
+                    <span class="text-xs font-medium tracking-wide text-emerald-300">Channel is live</span>
+                </div>
+            </div>
+
+            <!-- Brand Title: TO8K GAMING -->
+            <div class="fade-up mb-3" style="animation-delay: 0.18s;">
+                <h1 class="font-gaming text-2xl sm:text-[28px] font-black tracking-wider uppercase bg-gradient-to-r from-white via-cyan-100 to-purple-200 bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(34,211,238,0.3)]">
+                    TO8K GAMING
+                </h1>
+                <div class="mt-1.5 flex items-center justify-center gap-1.5 text-[11px] font-rajdhani font-bold uppercase tracking-[0.2em] text-cyan-400/90">
+                    <span>ESPORTS</span>
+                    <span class="text-purple-400">•</span>
+                    <span>LIVE STREAMS</span>
+                    <span class="text-purple-400">•</span>
+                    <span>COMMUNITY</span>
+                </div>
+            </div>
+
+            <!-- Bio Description -->
+            <p class="fade-up text-[13.5px] sm:text-sm text-slate-300/90 leading-relaxed max-w-[330px] mx-auto mb-6 font-normal" style="animation-delay: 0.24s;">
+                Get daily gameplay clips, live streams, tournament updates, and connect directly with <span class="text-white font-semibold">TO8K GAMING</span>. Free access.
+            </p>
+
+            <!-- Direct Social Media Action Buttons -->
+            <div class="fade-up space-y-3 mb-6" style="animation-delay: 0.3s;">
+
+                <!-- 1. Telegram Button (Primary CTA matching reference) -->
+                <a id="link-telegram" href="#" target="_blank" rel="noopener noreferrer" class="btn-shine btn-telegram group w-full py-3.5 px-5 rounded-2xl flex items-center justify-between text-white font-semibold text-[15px]">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-8 h-8 rounded-full bg-white text-[#229ED9] flex items-center justify-center text-lg shadow-sm shrink-0">
+                            <i class="fa-brands fa-telegram"></i>
+                        </div>
+                        <span>Join Channel on Telegram</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right text-sm opacity-85 transition-transform duration-200 group-hover:translate-x-1"></i>
+                </a>
+
+                <!-- 2. YouTube Button -->
+                <a id="link-youtube" href="#" target="_blank" rel="noopener noreferrer" class="btn-shine btn-youtube group w-full py-3.5 px-5 rounded-2xl flex items-center justify-between text-white font-semibold text-[15px]">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-8 h-8 rounded-full bg-white text-[#FF0033] flex items-center justify-center text-base shadow-sm shrink-0">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <span>Subscribe on YouTube</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right text-sm opacity-85 transition-transform duration-200 group-hover:translate-x-1"></i>
+                </a>
+
+                <!-- 3. Instagram Button -->
+                <a id="link-instagram" href="#" target="_blank" rel="noopener noreferrer" class="btn-shine btn-instagram group w-full py-3.5 px-5 rounded-2xl flex items-center justify-between text-white font-semibold text-[15px]">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-8 h-8 rounded-full bg-white text-[#DD2A7B] flex items-center justify-center text-lg shadow-sm shrink-0">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <span>Follow on Instagram</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right text-sm opacity-85 transition-transform duration-200 group-hover:translate-x-1"></i>
+                </a>
+
+                <!-- 4. Discord Button -->
+                <a id="link-discord" href="#" target="_blank" rel="noopener noreferrer" class="btn-shine btn-discord group w-full py-3.5 px-5 rounded-2xl flex items-center justify-between text-white font-semibold text-[15px]">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-8 h-8 rounded-full bg-white text-[#5865F2] flex items-center justify-center text-base shadow-sm shrink-0">
+                            <i class="fa-brands fa-discord"></i>
+                        </div>
+                        <span>Join Discord Server</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right text-sm opacity-85 transition-transform duration-200 group-hover:translate-x-1"></i>
+                </a>
+
+            </div>
+
+            <!-- 3 Trust & Feature Pills (Matching Reference Layout) -->
+            <div class="fade-up flex flex-wrap items-center justify-center gap-2 mb-6" style="animation-delay: 0.36s;">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-slate-300">
+                    <i class="fa-solid fa-bolt text-amber-400 text-[10px]"></i>
+                    Instant access
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-slate-300">
+                    <i class="fa-solid fa-shield-halved text-cyan-400 text-[10px]"></i>
+                    Verified channel
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-slate-300">
+                    <i class="fa-solid fa-gift text-purple-400 text-[10px]"></i>
+                    Free to join
+                </span>
+            </div>
+
+            <!-- Divider Line -->
+            <div class="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-4"></div>
+
+            <!-- Footer Links & Branding -->
+            <footer class="fade-up space-y-2 text-center" style="animation-delay: 0.42s;">
+                <div class="flex items-center justify-center gap-2.5 text-[11.5px] text-slate-400">
+                    <button type="button" onclick="openLegalModal('privacy')" class="hover:text-cyan-300 transition-colors cursor-pointer">
+                        Privacy Policy
+                    </button>
+                    <span class="text-slate-600">•</span>
+                    <button type="button" onclick="openLegalModal('terms')" class="hover:text-cyan-300 transition-colors cursor-pointer">
+                        Terms and Conditions
+                    </button>
+                </div>
+
+                <p class="text-[11px] text-slate-500 tracking-wide">
+                    Official Gaming Community • Verified Hub
+                </p>
+
+                <!-- Created by Guru Credit -->
+                <div class="pt-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.06] text-[11px] font-rajdhani font-semibold tracking-wider uppercase text-slate-400">
+                        <i class="fa-solid fa-gamepad text-cyan-400 text-[10px]"></i>
+                        Created by <span class="text-cyan-300 font-bold">Guru</span>
+                    </span>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- Clean Modal for Privacy Policy & Terms (No alert() used) -->
+    <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm transition-opacity">
+        <div class="w-full max-w-sm rounded-2xl bg-[#141326] border border-white/15 p-6 shadow-2xl text-left relative animate-[fadeUpAnim_0.25s_ease-out]">
+            <div class="flex items-center justify-between mb-3">
+                <h3 id="modalTitle" class="font-gaming text-base font-bold text-cyan-300 uppercase tracking-wide">Privacy Policy</h3>
+                <button onclick="closeLegalModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p id="modalBody" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+                TO8K GAMING respects your privacy. Clicking any button on this page redirects you directly to our official verified social media platforms (Telegram, YouTube, Instagram, or Discord). No personal data is collected on this hub.
+            </p>
+            <button onclick="closeLegalModal()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 font-semibold text-xs uppercase tracking-wider text-white hover:opacity-95 transition-opacity">
+                Got It
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         *  EASY LINK CONFIGURATION — YAHAN APNE DIRECT SOCIAL MEDIA LINKS PASTE KAREIN
+         * ============================================================================
+         */
+        const SOCIAL_LINKS = {
+            telegram: "https://t.me/TO8KGAMING", // Apna Telegram Channel link yahan dalein
+            youtube: "https://youtube.com/@TO8KGAMING", // Apna YouTube Channel link yahan dalein
+            instagram: "https://instagram.com/to8kgaming", // Apna Instagram Profile link yahan dalein
+            discord: "https://discord.gg/to8kgaming" // Apna Discord Invite link yahan dalein
+        };
+
+        // Apply configured URLs to buttons automatically on load
+        document.addEventListener("DOMContentLoaded", () => {
+            try {
+                const mapping = {
+                    "link-telegram": SOCIAL_LINKS.telegram,
+                    "link-youtube": SOCIAL_LINKS.youtube,
+                    "link-instagram": SOCIAL_LINKS.instagram,
+                    "link-discord": SOCIAL_LINKS.discord
+                };
+
+                for (const [id, url] of Object.entries(mapping)) {
+                    const el = document.getElementById(id);
+                    if (el && url) {
+                        el.href = url;
+                    }
+                }
+            } catch (err) {
+                console.error("Error binding social links:", err);
+            }
+        });
+
+        // Legal Info Modal Controls
+        function openLegalModal(type) {
+            const modal = document.getElementById("legalModal");
+            const title = document.getElementById("modalTitle");
+            const body = document.getElementById("modalBody");
+
+            if (type === "privacy") {
+                title.textContent = "Privacy Policy";
+                body.textContent = "TO8K GAMING respects your privacy. This official hub acts solely as a direct gateway to our verified Telegram, YouTube, Instagram, and Discord communities without tracking or storing personal data.";
+            } else {
+                title.textContent = "Terms & Conditions";
+                body.textContent = "All links provided on this page belong to the official TO8K GAMING community. Please follow community guidelines and respect fellow gamers across all platforms.";
+            }
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeLegalModal() {
+            const modal = document.getElementById("legalModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // Close modal when clicking backdrop
+        document.getElementById("legalModal").addEventListener("click", (e) => {
+            if (e.target.id === "legalModal") {
+                closeLegalModal();
+            }
+        });
+
+        // Subtle Esports Ambient Particle Background
+        window.onload = function() {
+            const canvas = document.getElementById("particleCanvas");
+            const ctx = canvas.getContext("2d");
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener("resize", resizeCanvas);
+
+            const colors = ["rgba(34, 211, 238, 0.45)", "rgba(168, 85, 247, 0.45)", "rgba(236, 72, 153, 0.35)"];
+            const particleCount = Math.min(35, Math.floor(window.innerWidth / 25));
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2 + 0.8,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: (Math.random() - 0.5) * 0.35,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0) p.x = canvas.width;
+                    if (p.x > canvas.width) p.x = 0;
+                    if (p.y < 0) p.y = canvas.height;
+                    if (p.y > canvas.height) p.y = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                }
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+        };
+    </script>
+</body>
+
+</html>
